@@ -3,90 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FATEWEAVER</title>
+    <title>FATEWEAVER — An Oracle for the Creative Soul</title>
+    <meta name="description" content="A ritual space for writers, artists, musicians and every maker. Draw the cards, meet the fear, find the door back into your work.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <canvas id="constellation"></canvas>
-    
-    <!-- START -->
-    <div id="startScreen" class="screen active">
-        <div class="celestial-ornament"></div>
-        <h1>FATEWEAVER</h1>
-        <p class="ritual-text">A Story Oracle</p>
-        <button class="ritual-button" id="beginBtn">Begin the Ritual</button>
-        <div class="celestial-ornament"></div>
-    </div>
+    <canvas id="constellation" aria-hidden="true"></canvas>
 
-    <!-- GENRE -->
-    <div id="genreScreen" class="screen">
-        <h2>Choose Your Realm</h2>
-        <div class="cosmic-divider"></div>
-        
-        <div class="genre-grid">
-            <button class="genre-orb" data-genre="fantasy">Epic Fantasy</button>
-            <button class="genre-orb" data-genre="scifi">Science Fiction</button>
-            <button class="genre-orb" data-genre="mystery">Mystery</button>
-            <button class="genre-orb" data-genre="horror">Horror</button>
-            <button class="genre-orb" data-genre="romance">Romance</button>
-            <button class="genre-orb" data-genre="thriller">Thriller</button>
-            <button class="genre-orb" data-genre="literary">Literary Fiction</button>
-            <button class="genre-orb" data-genre="historical">Historical</button>
-        </div>
-    </div>
+    <nav class="corner-nav" id="cornerNav" aria-label="Rooms">
+        <a href="#/">Home</a>
+        <a href="#/today">Today</a>
+        <a href="#/sky">Sky</a>
+        <a href="#/chamber">Chamber</a>
+        <a href="#/journal">Journal</a>
+        <a href="#/keepers">Keepers</a>
+    </nav>
 
-    <!-- CARD SELECTION -->
-    <div id="cardScreen" class="screen">
-        <div class="cosmic-progress">
-            <div class="progress-orb active" data-step="1"></div>
-            <div class="progress-beam"></div>
-            <div class="progress-orb" data-step="2"></div>
-            <div class="progress-beam"></div>
-            <div class="progress-orb" data-step="3"></div>
-        </div>
-        
-        <h2 id="deckTitle">Choose a Character</h2>
-        <div class="cosmic-divider small"></div>
-        
-        <div class="card-fan" id="cardFan"></div>
-        <div class="selection-circle" id="selectionCircle"></div>
-    </div>
+    <main>
+        <!-- HOME -->
+        <section id="homeScreen" class="screen" aria-labelledby="homeTitle">
+            <div class="celestial-ornament"></div>
+            <h1 id="homeTitle">FATEWEAVER</h1>
+            <p class="ritual-text">An Oracle for the Creative Soul</p>
+            <p class="welcome-back" id="welcomeBack" hidden></p>
+            <button class="ritual-button" data-go="#/threshold">Begin the Ritual</button>
+            <button class="text-link" data-go="#/today">or draw today's card</button>
+            <div class="celestial-ornament"></div>
+            <p class="privacy-note">Everything you make here stays in this browser.</p>
+        </section>
 
-    <!-- REVELATION -->
-    <div id="revelationScreen" class="screen">
-        <div class="golden-glow"></div>
-        <div class="revelation-cards" id="revelationCards"></div>
-        
-        <div class="oracle-scroll">
-            <div class="scroll-ornament"></div>
-            <h3>The Oracle Speaks</h3>
-            <p id="promptText"></p>
-            <p id="promptMeta"></p>
-            <div class="scroll-ornament bottom"></div>
-        </div>
-        
-        <button class="ritual-button secondary" id="resetBtn">Consult Again</button>
-    </div>
+        <!-- THRESHOLD -->
+        <section id="thresholdScreen" class="screen" aria-labelledby="thresholdTitle">
+            <h2 id="thresholdTitle">The Threshold</h2>
+            <div class="cosmic-divider small"></div>
 
-    <!-- MODAL -->
-    <div id="modal" class="modal">
+            <div class="threshold-block" id="mediumBlock">
+                <p class="prompt-line">What do you make?</p>
+                <div class="chip-row" id="mediumChips" role="radiogroup" aria-label="What do you make?"></div>
+            </div>
+            <p class="medium-remembered" id="mediumRemembered" hidden></p>
+
+            <div class="threshold-block">
+                <p class="prompt-line">How does the work feel today?</p>
+                <div class="feeling-grid" id="feelingGrid" role="radiogroup" aria-label="How does the work feel today?"></div>
+            </div>
+
+            <div class="threshold-block threshold-words">
+                <label class="soft-label" for="projectInput">What are you working on? <span>(optional)</span></label>
+                <input class="ritual-input" id="projectInput" maxlength="80" autocomplete="off" placeholder="a name, a working title, a feeling…">
+                <label class="soft-label" for="hurtInput">Where does it hurt? <span>(optional)</span></label>
+                <input class="ritual-input" id="hurtInput" maxlength="160" autocomplete="off" placeholder="the scene that won't come, the song with no ending…">
+            </div>
+
+            <button class="ritual-button" id="crossBtn" disabled>Cross the Threshold</button>
+        </section>
+
+        <!-- PATH -->
+        <section id="pathScreen" class="screen" aria-labelledby="pathTitle">
+            <h2 id="pathTitle">Choose Your Path</h2>
+            <div class="cosmic-divider small"></div>
+            <div class="path-grid">
+                <button class="path-card" data-path="mirror">
+                    <span class="path-name">The Mirror</span>
+                    <span class="path-desc">A reading about your work, and about you inside it. What is hiding, what is afraid to happen, where its truth lives.</span>
+                    <span class="path-for">For every maker</span>
+                </button>
+                <button class="path-card" data-path="seed">
+                    <span class="path-name">The Seed</span>
+                    <span class="path-desc">A story seed drawn from the realms: a character, a turning, a world. A spark for a new tale.</span>
+                    <span class="path-for">For storytellers</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- GENRE -->
+        <section id="genreScreen" class="screen" aria-labelledby="genreTitle">
+            <h2 id="genreTitle">Choose Your Realm</h2>
+            <div class="cosmic-divider"></div>
+            <div class="genre-grid">
+                <button class="genre-orb" data-genre="fantasy">Epic Fantasy</button>
+                <button class="genre-orb" data-genre="scifi">Science Fiction</button>
+                <button class="genre-orb" data-genre="mystery">Mystery</button>
+                <button class="genre-orb" data-genre="horror">Horror</button>
+                <button class="genre-orb" data-genre="romance">Romance</button>
+                <button class="genre-orb" data-genre="thriller">Thriller</button>
+                <button class="genre-orb" data-genre="literary">Literary Fiction</button>
+                <button class="genre-orb" data-genre="historical">Historical</button>
+            </div>
+        </section>
+
+        <!-- DRAW -->
+        <section id="cardScreen" class="screen" aria-labelledby="deckTitle">
+            <div class="cosmic-progress" aria-hidden="true">
+                <div class="progress-orb active" data-step="1"></div>
+                <div class="progress-beam"></div>
+                <div class="progress-orb" data-step="2"></div>
+                <div class="progress-beam"></div>
+                <div class="progress-orb" data-step="3"></div>
+            </div>
+            <h2 id="deckTitle">Choose a Character</h2>
+            <p class="deck-whisper" id="deckWhisper"></p>
+            <div class="card-fan" id="cardFan"></div>
+        </section>
+
+        <!-- READING -->
+        <section id="revelationScreen" class="screen" aria-labelledby="oracleTitle">
+            <div class="golden-glow"></div>
+            <div class="revelation-cards" id="revelationCards"></div>
+
+            <article class="oracle-scroll" id="oracleScroll">
+                <div class="scroll-ornament"></div>
+                <h3 id="oracleTitle">The Oracle Speaks</h3>
+                <div id="readingBody"></div>
+                <div class="scroll-ornament bottom"></div>
+            </article>
+
+            <div class="reading-actions">
+                <button class="ritual-button" id="toChamberBtn">Enter the Chamber</button>
+                <button class="ritual-button secondary" id="keepStarBtn">Keep as a Star</button>
+                <button class="ritual-button secondary" id="againBtn">Consult Again</button>
+            </div>
+            <p class="saved-note" id="savedNote">✦ This reading is kept in your journal.</p>
+        </section>
+
+        <!-- TODAY -->
+        <section id="todayScreen" class="screen" aria-labelledby="todayTitle">
+            <h2 id="todayTitle">Today's Card</h2>
+            <div class="cosmic-divider small"></div>
+            <div id="todayBody" class="today-body"></div>
+        </section>
+
+        <!-- CHAMBER -->
+        <section id="chamberScreen" class="screen chamber" aria-labelledby="chamberTitle">
+            <h2 id="chamberTitle" class="visually-hidden">The Chamber</h2>
+            <div class="timer-line" id="timerLine" aria-hidden="true"><span></span></div>
+            <div class="chamber-bar">
+                <div class="timer-choices" role="group" aria-label="Soft timer">
+                    <span>Soft timer</span>
+                    <button data-minutes="10">10</button>
+                    <button data-minutes="25">25</button>
+                    <button data-minutes="45">45</button>
+                    <button data-minutes="0" class="on">none</button>
+                </div>
+                <button class="text-link" id="foldCardsBtn" hidden>hide the cards</button>
+            </div>
+            <p class="whisper" id="whisper" aria-live="polite"></p>
+            <div class="chamber-layout">
+                <aside class="chamber-cards" id="chamberCards" aria-label="Your drawn cards"></aside>
+                <div class="chamber-page">
+                    <label class="visually-hidden" for="chamberText">Your page</label>
+                    <textarea id="chamberText" spellcheck="true"></textarea>
+                    <p class="chamber-note">No word counts here. Only the work. Saved as you go.</p>
+                </div>
+            </div>
+            <p class="timer-done" id="timerDone" hidden>The time is complete. Stay as long as you like, or close the chamber.</p>
+            <button class="ritual-button secondary" id="closeChamberBtn">Close the Chamber</button>
+        </section>
+
+        <!-- SKY -->
+        <section id="skyScreen" class="screen sky-room" aria-labelledby="skyTitle">
+            <div class="sky-header">
+                <h2 id="skyTitle">Your Sky</h2>
+                <p class="sky-hint">Catch fragments of the vision before they fade: an image, a feeling, a sound, a line. <em>Write what you see, not what it means.</em> Tap the dark to place a star. Tap two stars to weave a thread.</p>
+                <div class="sky-controls">
+                    <label class="soft-label" for="skyProject">Sky of</label>
+                    <select id="skyProject" class="ritual-select"></select>
+                    <button class="text-link" id="addStarBtn">add a star</button>
+                </div>
+            </div>
+            <div class="sky-field" id="skyField">
+                <svg class="sky-threads" id="skyThreads" aria-hidden="true"></svg>
+                <p class="sky-empty" id="skyEmpty">Your sky is waiting for its first star.</p>
+            </div>
+        </section>
+
+        <!-- JOURNAL -->
+        <section id="journalScreen" class="screen journal-room" aria-labelledby="journalTitle">
+            <h2 id="journalTitle">Your Journal</h2>
+            <div class="cosmic-divider small"></div>
+            <p class="weather" id="weather"></p>
+            <div class="journal-controls">
+                <label class="soft-label" for="journalProject">Show</label>
+                <select id="journalProject" class="ritual-select"></select>
+            </div>
+            <ol class="journal-list" id="journalList"></ol>
+            <div class="journal-tools">
+                <button class="text-link" id="exportBtn">save a copy (export)</button>
+                <label class="text-link file-link">bring a copy back (import)<input type="file" id="importInput" accept="application/json,.json"></label>
+                <button class="text-link danger" id="forgetBtn">forget everything</button>
+            </div>
+            <p class="privacy-note">Your journal lives only in this browser. Export a copy to keep it safe or move it to another device.</p>
+        </section>
+
+        <!-- KEEPERS -->
+        <section id="keepersScreen" class="screen keepers-room" aria-labelledby="keepersTitle">
+            <h2 id="keepersTitle">The Keepers</h2>
+            <div class="cosmic-divider small"></div>
+            <p class="keepers-intro">Fateweaver is young, and made by one maker for all makers. The ritual here will always be free. If it has helped you, these are the ways it grows.</p>
+            <div class="offer-grid">
+                <div class="offer">
+                    <h4>The Physical Deck</h4>
+                    <p>All eighteen cards, printed in gold on midnight, with a guidebook of readings for makers. Hold the ritual in your hands.</p>
+                    <p class="offer-price" id="deckPrice"></p>
+                </div>
+                <div class="offer">
+                    <h4>Become a Keeper</h4>
+                    <p>A one-time unlock: unlimited skies and projects, deeper spreads, and your readings and sky as a keepsake to print. No subscription.</p>
+                    <p class="offer-price" id="keeperPrice"></p>
+                </div>
+            </div>
+            <form class="keeper-form" id="keeperForm" hidden>
+                <p class="prompt-line">Tell me when it's ready</p>
+                <div class="chip-row" role="group" aria-label="I'm interested in">
+                    <label class="chip"><input type="checkbox" name="interest" value="deck" checked> the deck</label>
+                    <label class="chip"><input type="checkbox" name="interest" value="keeper" checked> the Keeper unlock</label>
+                </div>
+                <label class="visually-hidden" for="keeperEmail">Email</label>
+                <input class="ritual-input" type="email" name="email" id="keeperEmail" required placeholder="your email">
+                <button class="ritual-button" type="submit">Join the List</button>
+                <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+            <p class="keepers-soon" id="keepersSoon" hidden>The list opens soon.</p>
+        </section>
+    </main>
+
+    <!-- CONFIRM MODAL -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalWarning">
         <div class="modal-veil"></div>
         <div class="modal-box">
             <div class="cosmic-divider tiny"></div>
-            <p class="modal-warning">The threads of fate resist unweaving</p>
-            <p class="modal-question">Begin anew?</p>
+            <p class="modal-warning" id="modalWarning"></p>
+            <p class="modal-question" id="modalQuestion"></p>
+            <input class="ritual-input" id="modalInput" maxlength="200" hidden>
             <div class="modal-buttons">
-                <button class="modal-btn" id="confirmReset">Yes</button>
-                <span>⋆</span>
-                <button class="modal-btn" id="cancelReset">No</button>
+                <button class="modal-btn" id="modalYes">Yes</button>
+                <span aria-hidden="true">⋆</span>
+                <button class="modal-btn" id="modalNo">No</button>
             </div>
         </div>
     </div>
 
-    <script src="prompts-database.js"></script>
-    <script src="script.js"></script>
+    <!-- STAR EDITOR -->
+    <div id="starEditor" class="star-editor" hidden>
+        <div class="chip-row" id="starKinds" role="radiogroup" aria-label="Kind of fragment"></div>
+        <label class="visually-hidden" for="starText">Fragment</label>
+        <textarea id="starText" maxlength="400" rows="3" placeholder="what do you see?"></textarea>
+        <div class="star-editor-actions">
+            <button class="text-link" id="starCancel">not now</button>
+            <button class="ritual-button secondary" id="starSave">Place the Star</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/store.js"></script>
+    <script src="data/seeds.js"></script>
+    <script src="data/mirror.js"></script>
+    <script src="data/feelings.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/sky.js"></script>
+    <script src="js/deck.js"></script>
+    <script src="js/oracle.js"></script>
+    <script src="js/ritual.js"></script>
+    <script src="js/today.js"></script>
+    <script src="js/chamber.js"></script>
+    <script src="js/vision.js"></script>
+    <script src="js/journal.js"></script>
+    <script src="js/keepers.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
